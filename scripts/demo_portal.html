@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collins Aerospace — Warranty Claim Submission</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0f2f5; color: #333; }
+
+  /* ── TOP NAV ── */
+  .top-bar {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .top-bar-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 30px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 40px; height: 40px; background: #00a3e0; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: white;
+  }
+  .logo-text { color: white; font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+  .logo-sub { color: #7eb8da; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: #a8c4d9; text-decoration: none; font-size: 13px; padding: 6px 0; transition: color 0.2s; }
+  .nav-links a:hover { color: white; }
+  .nav-links a.active { color: #00a3e0; border-bottom: 2px solid #00a3e0; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: #e8edf2; padding: 10px 30px; font-size: 12px; color: #666;
+    max-width: 1200px; margin: 0 auto; border-bottom: 1px solid #d0d5dd;
+  }
+  .breadcrumb a { color: #0066a4; text-decoration: none; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: white; padding: 24px 30px; border-bottom: 3px solid #00a3e0;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .page-header h1 { font-size: 22px; color: #1a1a2e; font-weight: 600; }
+  .page-header p { font-size: 13px; color: #666; margin-top: 4px; }
+
+  /* ── FORM CONTAINER ── */
+  .form-container {
+    max-width: 1200px; margin: 20px auto; padding: 0 20px 40px;
+  }
+
+  /* ── FORM TABS ── */
+  .form-tabs {
+    display: flex; gap: 0; background: white; border-radius: 8px 8px 0 0;
+    overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .form-tab {
+    flex: 1; padding: 14px 16px; text-align: center; font-size: 12px;
+    font-weight: 600; color: #666; background: #f8f9fa;
+    border-bottom: 3px solid transparent; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .form-tab:hover { background: #eef1f5; }
+  .form-tab.active { color: #00a3e0; background: white; border-bottom-color: #00a3e0; }
+  .form-tab .tab-num {
+    display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+    background: #d0d5dd; color: white; font-size: 11px; line-height: 22px;
+    margin-right: 6px;
+  }
+  .form-tab.active .tab-num { background: #00a3e0; }
+  .form-tab.completed .tab-num { background: #28a745; }
+
+  /* ── SECTION ── */
+  .form-section {
+    background: white; border-radius: 0 0 8px 8px; padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .section-header {
+    background: linear-gradient(135deg, #1a1a2e, #1e2a45);
+    color: white; padding: 12px 24px; font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    border-radius: 8px 8px 0 0;
+  }
+  .section-header .icon { font-size: 16px; }
+  .section-body { padding: 24px; }
+
+  /* ── FORM GRID ── */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-row.three-col { grid-template-columns: 1fr 1fr 1fr; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group label {
+    font-size: 11px; font-weight: 600; color: #555; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 5px;
+  }
+  .form-group label .required { color: #dc3545; }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 9px 12px; border: 1.5px solid #d0d5dd; border-radius: 6px;
+    font-size: 13px; color: #333; background: #fafbfc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: #00a3e0;
+    box-shadow: 0 0 0 3px rgba(0,163,224,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-group input.filled { border-color: #28a745; background: #f0fff4; }
+
+  /* ── PART TABLE ── */
+  .part-card {
+    border: 1px solid #e0e5ec; border-radius: 8px; padding: 16px;
+    margin-bottom: 12px; background: #fcfdfe;
+  }
+  .part-card-header {
+    font-size: 12px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid #e8ecf0;
+  }
+
+  /* ── LABOR TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th {
+    background: #f0f2f5; padding: 8px 12px; text-align: left;
+    font-weight: 600; color: #555; border-bottom: 2px solid #d0d5dd;
+    text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px;
+  }
+  .data-table td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+  .data-table input {
+    width: 100%; padding: 6px 8px; border: 1px solid #d0d5dd;
+    border-radius: 4px; font-size: 12px; background: #fafbfc;
+  }
+  .data-table input:focus { border-color: #00a3e0; outline: none; }
+
+  /* ── COST SUMMARY ── */
+  .cost-summary {
+    background: #f8f9fb; border-radius: 8px; padding: 16px 24px;
+    margin-top: 12px; border: 1px solid #e0e5ec;
+  }
+  .cost-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
+  .cost-row.total { font-weight: 700; font-size: 15px; color: #1a1a2e; border-top: 2px solid #1a1a2e; padding-top: 10px; margin-top: 6px; }
+
+  /* ── BUTTONS ── */
+  .form-actions {
+    display: flex; justify-content: flex-end; gap: 12px; padding: 20px 24px;
+    background: #f8f9fa; border-top: 1px solid #e8ecf0;
+    border-radius: 0 0 8px 8px;
+  }
+  .btn {
+    padding: 10px 28px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.2s;
+  }
+  .btn-secondary { background: #e8ecf0; color: #555; }
+  .btn-secondary:hover { background: #d0d5dd; }
+  .btn-primary { background: #00a3e0; color: white; }
+  .btn-primary:hover { background: #0088bd; }
+  .btn-submit { background: #28a745; color: white; }
+  .btn-submit:hover { background: #218838; }
+
+  /* ── ADD ROW ── */
+  .add-row-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+    background: white; border: 1px dashed #00a3e0; border-radius: 6px;
+    color: #00a3e0; font-size: 12px; font-weight: 600; cursor: pointer;
+    margin-top: 8px; transition: all 0.2s;
+  }
+  .add-row-btn:hover { background: #e6f6fc; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #1a1a2e; color: #7a8ba0; text-align: center;
+    padding: 20px; font-size: 11px; margin-top: 40px;
+  }
+
+  /* ── UPLOAD ── */
+  .upload-zone {
+    border: 2px dashed #d0d5dd; border-radius: 8px; padding: 30px;
+    text-align: center; color: #888; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .upload-zone:hover { border-color: #00a3e0; background: #f0f8ff; }
+  .upload-icon { font-size: 32px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div>
+        <div class="logo-text">Collins Aerospace</div>
+        <div class="logo-sub">Self-Service Support Portal</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#" class="active">Warranty Claims</a>
+      <a href="#">RMA Status</a>
+      <a href="#">Support</a>
+      <a href="#">My Account</a>
+    </div>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="breadcrumb">
+    <a href="#">Home</a> &rsaquo; <a href="#">Support Self-Service</a> &rsaquo; <a href="#">Warranty</a> &rsaquo; <strong>Business and Regional Claim Form</strong>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>Business and Regional Warranty Claim Form</h1>
+  <p>Submit a new warranty claim for Collins Aerospace Business &amp; Regional aviation products. All fields marked with <span style="color:#dc3545">*</span> are required.</p>
+</div>
+
+<!-- FORM TABS -->
+<div class="form-container">
+  <div class="form-tabs">
+    <div class="form-tab active" data-tab="1"><span class="tab-num">1</span>Claimant Info</div>
+    <div class="form-tab" data-tab="2"><span class="tab-num">2</span>Aircraft Details</div>
+    <div class="form-tab" data-tab="3"><span class="tab-num">3</span>Failed Parts</div>
+    <div class="form-tab" data-tab="4"><span class="tab-num">4</span>Labor &amp; Materials</div>
+    <div class="form-tab" data-tab="5"><span class="tab-num">5</span>Documents</div>
+    <div class="form-tab" data-tab="6"><span class="tab-num">6</span>Review &amp; Submit</div>
+  </div>
+
+  <form id="warranty-form" autocomplete="off">
+
+  <!-- ═══════════════ SECTION 1: CLAIMANT ═══════════════ -->
+  <div class="form-section">
+    <div class="section-header"><span class="icon">🏢</span> Claimant Information</div>
+    <div class="section-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company / MRO Name <span class="required">*</span></label>
+          <input type="text" name="claimant_company" id="claimant_company" placeholder="Enter company name">
+        </div>
+        <div class="form-group">
+          <label>Contact Name <span class="required">*</span></label>
+          <input type="text" name="contact_name" id="contact_name" placeholder="Full name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Address <span class="required">*</span></label>
+          <input type="text" name="claimant_address" id="claimant_address" placeholder="Street address, city, state, zip">
+        </div>
+        <div class="form-group">
+          <label>Phone <span class="required">*</span></label>
+          <input type="text" name="claimant_phone" id="claimant_phone" placeholder="(xxx) xxx-xxxx">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email <span class="required">*</span></label>
+          <input type="email" name="claimant_email" id="claimant_email" placeholder="email@company.com">
+        </div>
+        <div class="form-group">
+          <label>Invoice / Work Order Number <span class="required">*</span></label>
+          <input type="text" name="invoice_number" id="invoice_number" placeholder="INV-xxxx or WO-xxxx">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Claim Date</label>
+          <input type="text" name="claim_date" id="claim_date" placeholder="MM/DD/YYYY">
+        </div>
+        <div class="form-group">
+          <label>Customer / Operator</label>
+          <input type="text" name="customer_company" id="customer_company" placeholder="End customer / airline">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 2: AIRCRAFT ═══════════════ -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">✈️</span> Aircraft Information</div>
+    <div class="section-body">
+      <div class="form-row three-col">
+        <div class="form-group">
+          <label>Registration / Tail Number <span class="required">*</span></label>
+          <input type="text" name="aircraft_registration" id="aircraft_registration" placeholder="N12345">
+        </div>
+        <div class="form-group">
+          <label>Aircraft Type / Model <span class="required">*</span></label>
+          <input type="text" name="aircraft_type" id="aircraft_type" placeholder="e.g. PC-12/47E">
+        </div>
+        <div class="form-group">
+          <label>Manufacturer Serial Number (MSN)</label>
+          <input type="text" name="aircraft_msn" id="aircraft_msn" placeholder="MSN">
+        </div>
+      </div>
+      <div class="form-row three-col">
+        <div class="form-group">
+          <label>Total Airframe Hours</label>
+          <input type="text" name="total_airframe_hours" id="total_airframe_hours" placeholder="Hours">
+        </div>
+        <div class="form-group">
+          <label>Total Cycles</label>
+          <input type="text" name="total_cycles" id="total_cycles" placeholder="Cycles">
+        </div>
+        <div class="form-group">
+          <label>Operator Type</label>
+          <select name="operator_type" id="operator_type">
+            <option value="">-- Select --</option>
+            <option value="part91">Part 91 (Private)</option>
+            <option value="part135">Part 135 (Charter)</option>
+            <option value="part121">Part 121 (Airline)</option>
+            <option value="part145">Part 145 (MRO)</option>
+            <option value="military">Military</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 3: FAILED PARTS ═══════════════ -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">⚠️</span> Failed / Removed Parts</div>
+    <div class="section-body">
+
+      <!-- PART 1 -->
+      <div class="part-card" id="part-card-0">
+        <div class="part-card-header">Part 1</div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Part Number (P/N) <span class="required">*</span></label>
+            <input type="text" name="part_number_0" id="part_number_0" placeholder="e.g. 4077690-901">
+          </div>
+          <div class="form-group">
+            <label>Serial Number (S/N) <span class="required">*</span></label>
+            <input type="text" name="serial_number_0" id="serial_number_0" placeholder="e.g. DFCC-45678">
+          </div>
+          <div class="form-group">
+            <label>Part Description</label>
+            <input type="text" name="description_0" id="description_0" placeholder="Component name">
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Installation Date <span class="required">*</span></label>
+            <input type="text" name="install_date_0" id="install_date_0" placeholder="MM/DD/YYYY">
+          </div>
+          <div class="form-group">
+            <label>Removal Date <span class="required">*</span></label>
+            <input type="text" name="removal_date_0" id="removal_date_0" placeholder="MM/DD/YYYY">
+          </div>
+          <div class="form-group">
+            <label>Time Since Install (Hours)</label>
+            <input type="text" name="hours_0" id="hours_0" placeholder="e.g. 487.5">
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Cycles Since Install</label>
+            <input type="text" name="cycles_0" id="cycles_0" placeholder="e.g. 234">
+          </div>
+          <div class="form-group">
+            <label>Position / Location</label>
+            <input type="text" name="position_0" id="position_0" placeholder="e.g. Avionics Bay">
+          </div>
+          <div class="form-group">
+            <label>Warranty Status</label>
+            <select name="warranty_status_0" id="warranty_status_0">
+              <option value="">-- Select --</option>
+              <option value="in_warranty">In Warranty</option>
+              <option value="expired">Expired</option>
+              <option value="unknown">Unknown</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Failure / Defect Description <span class="required">*</span></label>
+            <textarea name="failure_desc_0" id="failure_desc_0" placeholder="Describe the failure, symptoms, and fault codes..."></textarea>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Troubleshooting Performed</label>
+            <textarea name="troubleshooting_0" id="troubleshooting_0" placeholder="List all troubleshooting steps taken before removal..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2 -->
+      <div class="part-card" id="part-card-1">
+        <div class="part-card-header">Part 2</div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Part Number (P/N) <span class="required">*</span></label>
+            <input type="text" name="part_number_1" id="part_number_1" placeholder="e.g. 822-1304-002">
+          </div>
+          <div class="form-group">
+            <label>Serial Number (S/N) <span class="required">*</span></label>
+            <input type="text" name="serial_number_1" id="serial_number_1" placeholder="e.g. AHRS-98234">
+          </div>
+          <div class="form-group">
+            <label>Part Description</label>
+            <input type="text" name="description_1" id="description_1" placeholder="Component name">
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Installation Date <span class="required">*</span></label>
+            <input type="text" name="install_date_1" id="install_date_1" placeholder="MM/DD/YYYY">
+          </div>
+          <div class="form-group">
+            <label>Removal Date <span class="required">*</span></label>
+            <input type="text" name="removal_date_1" id="removal_date_1" placeholder="MM/DD/YYYY">
+          </div>
+          <div class="form-group">
+            <label>Time Since Install (Hours)</label>
+            <input type="text" name="hours_1" id="hours_1" placeholder="Hours">
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Cycles Since Install</label>
+            <input type="text" name="cycles_1" id="cycles_1" placeholder="Cycles">
+          </div>
+          <div class="form-group">
+            <label>Position / Location</label>
+            <input type="text" name="position_1" id="position_1" placeholder="e.g. Avionics Bay">
+          </div>
+          <div class="form-group">
+            <label>Warranty Status</label>
+            <select name="warranty_status_1" id="warranty_status_1">
+              <option value="">-- Select --</option>
+              <option value="in_warranty">In Warranty</option>
+              <option value="expired">Expired</option>
+              <option value="unknown">Unknown</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Failure / Defect Description <span class="required">*</span></label>
+            <textarea name="failure_desc_1" id="failure_desc_1" placeholder="Describe the failure..."></textarea>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Troubleshooting Performed</label>
+            <textarea name="troubleshooting_1" id="troubleshooting_1" placeholder="Troubleshooting steps..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="add-row-btn" onclick="alert('Add Part clicked')">+ Add Another Part</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 4: LABOR & MATERIALS ═══════════════ -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">🔧</span> Labor Performed</div>
+    <div class="section-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:30%">Description</th>
+            <th style="width:18%">Technician</th>
+            <th style="width:12%">A&amp;P License</th>
+            <th style="width:12%">Date</th>
+            <th style="width:8%">Hours</th>
+            <th style="width:10%">Rate</th>
+            <th style="width:10%">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" name="labor_desc_0" id="labor_desc_0"></td>
+            <td><input type="text" name="labor_tech_0" id="labor_tech_0"></td>
+            <td><input type="text" name="labor_license_0" id="labor_license_0"></td>
+            <td><input type="text" name="labor_date_0" id="labor_date_0"></td>
+            <td><input type="text" name="labor_hours_0" id="labor_hours_0"></td>
+            <td><input type="text" name="labor_rate_0" id="labor_rate_0"></td>
+            <td><input type="text" name="labor_total_0" id="labor_total_0"></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="labor_desc_1" id="labor_desc_1"></td>
+            <td><input type="text" name="labor_tech_1" id="labor_tech_1"></td>
+            <td><input type="text" name="labor_license_1" id="labor_license_1"></td>
+            <td><input type="text" name="labor_date_1" id="labor_date_1"></td>
+            <td><input type="text" name="labor_hours_1" id="labor_hours_1"></td>
+            <td><input type="text" name="labor_rate_1" id="labor_rate_1"></td>
+            <td><input type="text" name="labor_total_1" id="labor_total_1"></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="labor_desc_2" id="labor_desc_2"></td>
+            <td><input type="text" name="labor_tech_2" id="labor_tech_2"></td>
+            <td><input type="text" name="labor_license_2" id="labor_license_2"></td>
+            <td><input type="text" name="labor_date_2" id="labor_date_2"></td>
+            <td><input type="text" name="labor_hours_2" id="labor_hours_2"></td>
+            <td><input type="text" name="labor_rate_2" id="labor_rate_2"></td>
+            <td><input type="text" name="labor_total_2" id="labor_total_2"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MATERIALS -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">📦</span> Materials &amp; Supplies</div>
+    <div class="section-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:40%">Description</th>
+            <th style="width:15%">Quantity</th>
+            <th style="width:15%">Unit Cost</th>
+            <th style="width:15%">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" name="material_desc_0" id="material_desc_0"></td>
+            <td><input type="text" name="material_qty_0" id="material_qty_0"></td>
+            <td><input type="text" name="material_cost_0" id="material_cost_0"></td>
+            <td><input type="text" name="material_total_0" id="material_total_0"></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="material_desc_1" id="material_desc_1"></td>
+            <td><input type="text" name="material_qty_1" id="material_qty_1"></td>
+            <td><input type="text" name="material_cost_1" id="material_cost_1"></td>
+            <td><input type="text" name="material_total_1" id="material_total_1"></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="material_desc_2" id="material_desc_2"></td>
+            <td><input type="text" name="material_qty_2" id="material_qty_2"></td>
+            <td><input type="text" name="material_cost_2" id="material_cost_2"></td>
+            <td><input type="text" name="material_total_2" id="material_total_2"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FREIGHT -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">🚚</span> Freight &amp; Shipping</div>
+    <div class="section-body">
+      <div class="form-row three-col">
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" name="freight_desc_0" id="freight_desc_0" placeholder="Shipping description">
+        </div>
+        <div class="form-group">
+          <label>Carrier</label>
+          <input type="text" name="freight_carrier" id="freight_carrier" placeholder="e.g. FedEx">
+        </div>
+        <div class="form-group">
+          <label>Cost</label>
+          <input type="text" name="freight_cost_0" id="freight_cost_0" placeholder="$0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tracking Number</label>
+          <input type="text" name="freight_tracking" id="freight_tracking" placeholder="Tracking #">
+        </div>
+        <div class="form-group"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COST SUMMARY -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">💰</span> Cost Summary</div>
+    <div class="section-body">
+      <div class="cost-summary">
+        <div class="cost-row">
+          <span>Labor Total</span>
+          <input type="text" name="cost_labor_total" id="cost_labor_total" style="width:120px;text-align:right;border:1px solid #d0d5dd;border-radius:4px;padding:4px 8px;">
+        </div>
+        <div class="cost-row">
+          <span>Materials Total</span>
+          <input type="text" name="cost_materials_total" id="cost_materials_total" style="width:120px;text-align:right;border:1px solid #d0d5dd;border-radius:4px;padding:4px 8px;">
+        </div>
+        <div class="cost-row">
+          <span>Freight Total</span>
+          <input type="text" name="cost_freight_total" id="cost_freight_total" style="width:120px;text-align:right;border:1px solid #d0d5dd;border-radius:4px;padding:4px 8px;">
+        </div>
+        <div class="cost-row">
+          <span>Tax</span>
+          <input type="text" name="cost_tax" id="cost_tax" style="width:120px;text-align:right;border:1px solid #d0d5dd;border-radius:4px;padding:4px 8px;">
+        </div>
+        <div class="cost-row total">
+          <span>GRAND TOTAL</span>
+          <input type="text" name="cost_grand_total" id="cost_grand_total" style="width:140px;text-align:right;border:2px solid #1a1a2e;border-radius:4px;padding:6px 10px;font-size:15px;font-weight:700;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTS -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="section-header"><span class="icon">📎</span> Supporting Documents</div>
+    <div class="section-body">
+      <div class="upload-zone">
+        <div class="upload-icon">📄</div>
+        <div>Drop files here or click to upload</div>
+        <div style="font-size:11px;color:#aaa;margin-top:4px">PDF, XLSX, JPG, PNG — Max 25MB per file</div>
+        <input type="file" name="documents" id="documents" style="display:none" multiple>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT ACTIONS -->
+  <div class="form-section" style="margin-top:20px">
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary">Save Draft</button>
+      <button type="button" class="btn btn-primary">Preview Claim</button>
+      <button type="button" class="btn btn-submit" id="submit-btn">Submit Warranty Claim</button>
+    </div>
+  </div>
+
+  </form>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  &copy; 2026 Collins Aerospace, a Raytheon Technologies company. All rights reserved. &nbsp;|&nbsp; Terms of Use &nbsp;|&nbsp; Privacy Policy
+</div>
+
+</body>
+</html>

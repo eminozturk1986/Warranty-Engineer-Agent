@@ -1,0 +1,176 @@
+[
+  {
+    "field_name": "DealerNameOEMName",
+    "tag": "input",
+    "label": "Dealer Name/OEM Name",
+    "page": "0"
+  },
+  {
+    "field_name": "DealerNumberCustomerNumber",
+    "tag": "input",
+    "label": "Dealer Number/Customer Number",
+    "page": "0"
+  },
+  {
+    "field_name": "City",
+    "tag": "input",
+    "label": "City",
+    "page": "0"
+  },
+  {
+    "field_name": "State",
+    "tag": "input",
+    "label": "State",
+    "page": "0"
+  },
+  {
+    "field_name": "Country",
+    "tag": "input",
+    "label": "Country",
+    "page": "0"
+  },
+  {
+    "field_name": "SubmitterName",
+    "tag": "input",
+    "label": "Submitter Name",
+    "page": "0"
+  },
+  {
+    "field_name": "Email",
+    "tag": "input",
+    "label": "Email",
+    "page": "0"
+  },
+  {
+    "field_name": "Phone",
+    "tag": "input",
+    "label": "Phone",
+    "page": "0"
+  },
+  {
+    "field_name": "ReferenceClaimNumberNonCollinsID",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "WorkOrderInvoiceReference",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "CASPContract",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "CustomerName",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "City1",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "State1",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "Country1",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "ACType",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "ACSerial",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "ACTail",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "ManufacturerSPart",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "OldRemovedSerial",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "NewInstalledSerial",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "LaborHours",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "LaborRate",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "FreightCASPOnly",
+    "tag": "input",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "DateOfFailure",
+    "tag": "date",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "DateOfRepair",
+    "tag": "date",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "Complaint",
+    "tag": "textarea",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "CorrectiveActionPartsUsed",
+    "tag": "textarea",
+    "label": "",
+    "page": "1"
+  },
+  {
+    "field_name": "Notes",
+    "tag": "textarea",
+    "label": "",
+    "page": "1"
+  }
+]

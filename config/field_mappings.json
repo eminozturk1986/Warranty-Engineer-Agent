@@ -1,0 +1,222 @@
+{
+  "vendor": "collins_aerospace",
+  "claim_type": "business_regional",
+  "field_mappings": {
+    "claimant_section": {
+      "company_name": {
+        "source": "claimant_info.company_name",
+        "target_field_name": "claimant_company",
+        "target_field_id": "companyName",
+        "field_type": "text",
+        "required": true
+      },
+      "address": {
+        "source": "claimant_info.address",
+        "target_field_name": "address",
+        "field_type": "text",
+        "required": true
+      },
+      "phone": {
+        "source": "claimant_info.phone",
+        "target_field_name": "phone",
+        "field_type": "text",
+        "required": true,
+        "format": "phone_number"
+      }
+    },
+    "customer_section": {
+      "company_name": {
+        "source": "customer_info.company_name",
+        "target_field_name": "customer_company",
+        "field_type": "text",
+        "required": true
+      },
+      "contact_name": {
+        "source": "customer_info.contact_name",
+        "target_field_name": "contact_name",
+        "field_type": "text",
+        "required": true
+      },
+      "email": {
+        "source": "customer_info.email",
+        "target_field_name": "email",
+        "field_type": "email",
+        "required": true
+      }
+    },
+    "aircraft_section": {
+      "registration": {
+        "source": "aircraft_info.registration",
+        "target_field_name": "aircraft_registration",
+        "field_type": "text",
+        "required": true
+      },
+      "aircraft_type": {
+        "source": "aircraft_info.type",
+        "target_field_name": "aircraft_type",
+        "field_type": "text",
+        "required": true
+      },
+      "msn": {
+        "source": "aircraft_info.msn",
+        "target_field_name": "msn",
+        "field_type": "text",
+        "required": true
+      },
+      "total_time": {
+        "source": "aircraft_info.total_time",
+        "target_field_name": "total_time",
+        "field_type": "number",
+        "required": false,
+        "format": "decimal_1"
+      },
+      "total_cycles": {
+        "source": "aircraft_info.total_cycles",
+        "target_field_name": "total_cycles",
+        "field_type": "number",
+        "required": false
+      }
+    },
+    "failed_parts_section": {
+      "is_dynamic": true,
+      "add_row_button": "Add Part",
+      "row_template": {
+        "part_number": {
+          "source": "failed_parts[].part_number",
+          "target_field_name": "part_number_{}",
+          "field_type": "text",
+          "required": true
+        },
+        "serial_number": {
+          "source": "failed_parts[].serial_number",
+          "target_field_name": "serial_number_{}",
+          "field_type": "text",
+          "required": true
+        },
+        "description": {
+          "source": "failed_parts[].description",
+          "target_field_name": "description_{}",
+          "field_type": "text",
+          "required": false
+        },
+        "installation_date": {
+          "source": "failed_parts[].installation_date",
+          "target_field_name": "install_date_{}",
+          "field_type": "date",
+          "required": true,
+          "format": "MM/DD/YYYY"
+        },
+        "removal_date": {
+          "source": "failed_parts[].removal_date",
+          "target_field_name": "removal_date_{}",
+          "field_type": "date",
+          "required": true,
+          "format": "MM/DD/YYYY"
+        },
+        "hours_since_install": {
+          "source": "failed_parts[].hours_since_install",
+          "target_field_name": "hours_{}",
+          "field_type": "number",
+          "required": false,
+          "format": "decimal_1"
+        },
+        "failure_description": {
+          "source": "failed_parts[].failure_description",
+          "target_field_name": "failure_desc_{}",
+          "field_type": "textarea",
+          "required": true,
+          "max_length": 500
+        },
+        "troubleshooting": {
+          "source": "failed_parts[].troubleshooting_full",
+          "target_field_name": "troubleshooting_{}",
+          "field_type": "textarea",
+          "required": true,
+          "max_length": 1000
+        }
+      }
+    },
+    "labor_section": {
+      "is_dynamic": true,
+      "add_row_button": "Add Labor",
+      "row_template": {
+        "description": {
+          "source": "labor_items[].description",
+          "target_field_name": "labor_desc_{}",
+          "field_type": "text"
+        },
+        "hours": {
+          "source": "labor_items[].hours",
+          "target_field_name": "labor_hours_{}",
+          "field_type": "number",
+          "format": "decimal_1"
+        },
+        "rate": {
+          "source": "labor_items[].rate",
+          "target_field_name": "labor_rate_{}",
+          "field_type": "number",
+          "format": "currency"
+        },
+        "total": {
+          "source": "labor_items[].total",
+          "target_field_name": "labor_total_{}",
+          "field_type": "number",
+          "format": "currency",
+          "calculated": true
+        }
+      }
+    },
+    "materials_section": {
+      "is_dynamic": true,
+      "add_row_button": "Add Material",
+      "row_template": {
+        "description": {
+          "source": "material_items[].description",
+          "target_field_name": "material_desc_{}",
+          "field_type": "text"
+        },
+        "quantity": {
+          "source": "material_items[].quantity",
+          "target_field_name": "material_qty_{}",
+          "field_type": "text"
+        },
+        "unit_cost": {
+          "source": "material_items[].unit_cost",
+          "target_field_name": "material_cost_{}",
+          "field_type": "number",
+          "format": "currency"
+        },
+        "total": {
+          "source": "material_items[].total",
+          "target_field_name": "material_total_{}",
+          "field_type": "number",
+          "format": "currency",
+          "calculated": true
+        }
+      }
+    },
+    "freight_section": {
+      "is_dynamic": true,
+      "add_row_button": "Add Freight",
+      "row_template": {
+        "description": {
+          "source": "freight_items[].description",
+          "target_field_name": "freight_desc_{}",
+          "field_type": "text"
+        },
+        "cost": {
+          "source": "freight_items[].cost",
+          "target_field_name": "freight_cost_{}",
+          "field_type": "number",
+          "format": "currency"
+        }
+      }
+    }
+  },
+  "validation_rules": {
+    "part_number_format": "^[0-9]{3,7}-[0-9]{3,4}(-[0-9]{3})?$",
+    "date_format": "MM/DD/YYYY",
+    "phone_format": "^\\([0-9]{3}\\) [0-9]{3}-[0-9]{4}$",
+    "email_format": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+  }
+}

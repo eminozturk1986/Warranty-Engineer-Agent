@@ -1,0 +1,185 @@
+{
+  "invoice_metadata": {
+    "invoice_number": "INV-2026-001234",
+    "invoice_date": "2026-02-10",
+    "work_order": "WO-2026-0456"
+  },
+  "claimant_info": {
+    "company_name": "SKYLINE AVIATION MRO",
+    "address": "123 Airport Road, Hangar 5 | Phoenix, AZ 85034",
+    "phone": "(602) 555-0123"
+  },
+  "customer_info": {
+    "company_name": "Regional Air Services LLC",
+    "contact_name": "John Martinez, Maintenance Manager",
+    "address": "789 Aviation Blvd, Denver, CO 80202",
+    "phone": "(303) 555-7890",
+    "email": "j.martinez@regionalair.com"
+  },
+  "aircraft_info": {
+    "registration": "N12345",
+    "type": "PC-12/47E",
+    "msn": "1845",
+    "total_time": 3456.2,
+    "total_cycles": 2103
+  },
+  "failed_parts": [
+    {
+      "part_number": "4077690-901",
+      "description": "Digital Flight Control Computer",
+      "serial_number": "DFCC-45678",
+      "installation_date": "2024-08-15",
+      "removal_date": "2026-02-08",
+      "hours_since_install": 487.5,
+      "cycles_since_install": 234,
+      "failure_description": "Intermittent autopilot disconnect warnings during climb phase. Fault code 0x4523.",
+      "position": "Avionics Bay, Rack 2, Slot 3",
+      "troubleshooting_steps": [
+        "Downloaded and analyzed fault logs - 23 autopilot disconnect events over 3 flight cycles",
+        "Checked all cannon plug connections - torque verified",
+        "Performed bite test - unit failed self-test code 0x4523",
+        "Swapped with known good unit - problem resolved",
+        "Conclusion: Internal processor fault"
+      ],
+      "troubleshooting_full": "1. Downloaded and analyzed fault logs - 23 autopilot disconnect events over 3 flight cycles\n2. Checked all cannon plug connections - torque verified\n3. Performed bite test - unit failed self-test code 0x4523\n4. Swapped with known good unit - problem resolved\n5. Conclusion: Internal processor fault"
+    },
+    {
+      "part_number": "822-1304-002",
+      "description": "Attitude Heading Reference System (AHRS)",
+      "serial_number": "AHRS-98234",
+      "installation_date": "2024-11-22",
+      "removal_date": "2026-02-08",
+      "hours_since_install": 198.3,
+      "cycles_since_install": 87,
+      "failure_description": "Erratic heading indications. Ground test showed alignment drift >5\u00b0 during taxi.",
+      "position": "Avionics Bay, Rack 1, Slot 2",
+      "troubleshooting_steps": [
+        "Alignment test on ground - drift observed at 0.8\u00b0/min",
+        "Checked mounting hardware - within tolerance",
+        "Verified power supply voltage - 28.2V nominal",
+        "Performed calibration procedure per AMM 34-11-00",
+        "Retest showed continued drift >5\u00b0 during 10-min taxi",
+        "Conclusion: Internal gyro drift out of tolerance"
+      ],
+      "troubleshooting_full": "1. Alignment test on ground - drift observed at 0.8\u00b0/min\n2. Checked mounting hardware - within tolerance\n3. Verified power supply voltage - 28.2V nominal\n4. Performed calibration procedure per AMM 34-11-00\n5. Retest showed continued drift >5\u00b0 during 10-min taxi\n6. Conclusion: Internal gyro drift out of tolerance"
+    }
+  ],
+  "replacement_parts": [
+    {
+      "part_number": "4077690-901",
+      "description": "Digital Flight Control Computer",
+      "serial_number": "DFCC-56789",
+      "installation_date": "2026-02-09",
+      "source": "Exchange - Collins Aerospace",
+      "vendor_po": "PO-COL-2026-0234"
+    },
+    {
+      "part_number": "822-1304-002",
+      "description": "Attitude Heading Reference System (AHRS)",
+      "serial_number": "AHRS-10923",
+      "installation_date": "2026-02-09",
+      "source": "Exchange - Collins Aerospace",
+      "vendor_po": "PO-COL-2026-0235"
+    }
+  ],
+  "labor_items": [
+    {
+      "description": "Remove and Replace Digital Flight",
+      "technician": "Mark Thompson",
+      "license": "A&P #2456789",
+      "date": "02/08/2026",
+      "hours": 4.5,
+      "rate": 125.0,
+      "total": 562.5
+    },
+    {
+      "description": "Remove and Replace AHRS",
+      "technician": "Sarah Chen",
+      "license": "A&P #3567890",
+      "date": "02/08/2026",
+      "hours": 2.5,
+      "rate": 125.0,
+      "total": 312.5
+    },
+    {
+      "description": "System functional test and ground run",
+      "technician": "Mark Thompson",
+      "license": "A&P #2456789",
+      "date": "02/09/2026",
+      "hours": 1.5,
+      "rate": 125.0,
+      "total": 187.5
+    }
+  ],
+  "material_items": [
+    {
+      "description": "Safety wire (0.032\")",
+      "quantity": "1 spool",
+      "unit_cost": 12.5,
+      "total": 12.5
+    },
+    {
+      "description": "Cannon plug backshells (size",
+      "quantity": "4 units",
+      "unit_cost": 8.75,
+      "total": 35.0
+    },
+    {
+      "description": "Torque seal",
+      "quantity": "1 bottle",
+      "unit_cost": 15.0,
+      "total": 15.0
+    }
+  ],
+  "freight_items": [
+    {
+      "description": "Expedited shipping - Replacement units from Collins",
+      "carrier": "FedEx Priority Overnight",
+      "tracking": "1Z999AA10123456784",
+      "cost": 156.0
+    }
+  ],
+  "cost_summary": {
+    "labor_total": 1062.5,
+    "materials_total": 62.5,
+    "freight_total": 156.0,
+    "subtotal": 1281.0,
+    "tax": 110.17,
+    "grand_total": 1391.17
+  },
+  "warranty_info": {
+    "vendor": "Collins Aerospace",
+    "warranty_type": "2-year / 800 flight hour coverage",
+    "contact_email": "avionicswarranty@collins.com",
+    "portal_url": "portal.rockwellcollins.com"
+  },
+  "troubleshooting": {
+    "DFCC-45678": {
+      "part_name": "DFCC",
+      "part_number": "4077690-901",
+      "steps": [
+        "Downloaded and analyzed fault logs - 23 autopilot disconnect events over 3 flight cycles",
+        "Checked all cannon plug connections - torque verified",
+        "Performed bite test - unit failed self-test code 0x4523",
+        "Swapped with known good unit - problem resolved",
+        "Conclusion: Internal processor fault"
+      ],
+      "conclusion": "Conclusion: Internal processor fault",
+      "full_text": "1. Downloaded and analyzed fault logs - 23 autopilot disconnect events over 3 flight cycles\n2. Checked all cannon plug connections - torque verified\n3. Performed bite test - unit failed self-test code 0x4523\n4. Swapped with known good unit - problem resolved\n5. Conclusion: Internal processor fault"
+    },
+    "AHRS-98234": {
+      "part_name": "AHRS",
+      "part_number": "822-1304-002",
+      "steps": [
+        "Alignment test on ground - drift observed at 0.8\u00b0/min",
+        "Checked mounting hardware - within tolerance",
+        "Verified power supply voltage - 28.2V nominal",
+        "Performed calibration procedure per AMM 34-11-00",
+        "Retest showed continued drift >5\u00b0 during 10-min taxi",
+        "Conclusion: Internal gyro drift out of tolerance"
+      ],
+      "conclusion": "Conclusion: Internal gyro drift out of tolerance",
+      "full_text": "1. Alignment test on ground - drift observed at 0.8\u00b0/min\n2. Checked mounting hardware - within tolerance\n3. Verified power supply voltage - 28.2V nominal\n4. Performed calibration procedure per AMM 34-11-00\n5. Retest showed continued drift >5\u00b0 during 10-min taxi\n6. Conclusion: Internal gyro drift out of tolerance"
+    }
+  }
+}
